@@ -11,7 +11,7 @@
 ## Note: Chang the mail-user, account, and SBATCH mem/time requirements as you see fit
 
 # Load modules
-module load snakemake singularity mamba
+module load snakemake mamba
 
 # Run snakemake
 snakemake --profile profile/ --configfile config/config.yaml
