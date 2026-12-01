@@ -1,0 +1,47 @@
+# Authors: Kyle Gontjes
+# Date: 11-30-2026
+
+configfile: "config/config.yaml"
+
+import os
+import pandas as pd
+from datetime import datetime
+
+PREFIX     = config["prefix"]
+RUN        = PREFIX
+LOG_DIR = "logs/" + PREFIX
+OUTPUT_DIR = "results/" + PREFIX
+REPORT_DIR = OUTPUT_DIR + "/report"
+MATRIX_DIR = OUTPUT_DIR + "/matrix"
+
+# Samples: sample_id -> assembly path
+samples_df   = pd.read_csv(config["samples"], dtype=str)
+SAMPLE_SHEET = dict(zip(samples_df["sample_id"], samples_df["assembly"]))
+SAMPLES      = list(SAMPLE_SHEET)
+
+onstart:
+    os.makedirs("slurm_out/", exist_ok=True)
+    os.makedirs("logs/", exist_ok=True)
+    print(f"[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] Starting amrfinderplus-smk run: {RUN}")
+
+onsuccess:
+    print(f"[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] amrfinderplus-smk run complete: {RUN}")
+
+onerror:
+    print(f"[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] amrfinderplus-smk run failed: {RUN}. "
+          f"Check logs in {OUTPUT_DIR}/amrfinderplus/, {REPORT_DIR}/, and {MATRIX_DIR}/.")
+
+# Rule all information
+rule all:
+    input:
+        expand(OUTPUT_DIR + "/amrfinderplus/{isolate}/{isolate}_amrfinderplus.tsv", isolate=SAMPLES),
+        REPORT_DIR + "/" + PREFIX + "_amrfinderplus_report.tsv",
+        REPORT_DIR + "/" + PREFIX + "_amrfinderplus_db_version.txt",
+        MATRIX_DIR + "/" + PREFIX + "_amrfinderplus_element_symbol_matrix.tsv",
+        MATRIX_DIR + "/" + PREFIX + "_amrfinderplus_closest_allele_matrix.tsv",
+
+####### rules #######  
+include: "rules/amrfinder_db_version.smk"
+include: "rules/amrfinderplus.smk"
+include: "rules/merge_reports.smk"
+include: "rules/build_matrices.smk"

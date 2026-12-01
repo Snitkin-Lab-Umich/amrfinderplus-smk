@@ -1,0 +1,27 @@
+# profile/config.yaml
+
+# General snakemake parameters
+use-conda: true
+use-singularity: true
+use-envmodules: true
+printshellcmds: true
+latency-wait: 60 
+conda-frontend: conda
+rerun-incomplete: true 
+jobs: 100
+local-cores: 1 
+nolock: true
+
+# Slurm parameters
+slurm: true
+
+# Default slurm resources
+default-resources:
+  - slurm_account=esnitkin1
+  - slurm_partition=standard
+  - runtime=10
+  - mem_mb=4000 
+  - slurm_extra="--mail-type=BEGIN,FAIL,END --mail-user=kgontjes@umich.edu --output=slurm_out/slurm-%j.out"
+
+# Config
+configfile: config/config.yaml

@@ -1,0 +1,8 @@
+# envs/r_matrices.yaml
+name: r_matrices
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - r-base=4.4
+  - r-tidyverse

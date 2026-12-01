@@ -1,0 +1,12 @@
+# Configuration settings for Snakemake
+
+# --- inputs ------------------------------------------------------------------
+samples: config/samples.csv 
+
+# --- run --------------------------------------------------------------------- 
+prefix: 2026-11-30_Project_MDHHS_genomics_amrfinderplus   # prefix for output folder 
+
+# --- amrfinderplus -----------------------------------------------------------
+amrfinder_db: "/nfs/turbo/umms-esnitkin/database/amrfinderplus/amrfinderplus_113026/2026-10-29.1"
+amrfinder_args: "--plus"
+amrfinder_threads: 4

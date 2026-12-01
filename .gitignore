@@ -1,3 +1,10 @@
+# Snakemake files
+logs
+results
+slurm_out
+slurm-*
+.snakemake/
+
 # History files
 .Rhistory
 .Rapp.history
