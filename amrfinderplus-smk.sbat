@@ -1,12 +1,12 @@
 #!/bin/bash
 
 #SBATCH --job-name=amrfinderplus-smk
-#SBATCH --mail-user=kgontjes@umich.edu
+#SBATCH --mail-user=your-email@umich.edu
 #SBATCH --mail-type=BEGIN,FAIL,END,REQUEUE
 #SBATCH --export=ALL
 #SBATCH --partition=standard
 #SBATCH --account=esnitkin1
-#SBATCH --nodes=1 --ntasks=1 --cpus-per-task=1 --mem=10g --time=00:30:00
+#SBATCH --nodes=1 --ntasks=1 --cpus-per-task=1 --mem=10g --time=10:00:00
 
 ## Note: Chang the mail-user, account, and SBATCH mem/time requirements as you see fit
 
